@@ -28,19 +28,6 @@
         active.set(false)
     }
 
-    // When background is clicked outside of modal, close
-    function backgroundClose(event) {
-        var rect = dialog.getBoundingClientRect()
-        var isInDialog =
-            rect.top <= event.clientY &&
-            event.clientY <= rect.top + rect.height &&
-            rect.left <= event.clientX &&
-            event.clientX <= rect.left + rect.width
-        if (!isInDialog) {
-            cancelRequest()
-        }
-    }
-
     // When escape keypress is captured, close
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && dialog.open) {
@@ -51,12 +38,11 @@
 
 <dialog
     bind:this={dialog}
-    on:mousedown|capture|nonpassive|self|preventDefault={backgroundClose}
     data-theme={$settings.theme}
 >
     <Header title={$props.title} subtitle={$props.subtitle} on:cancel={cancelRequest} />
-    <div class="modal-content">
-        <slot />
+    <div class="modal-content cmodal">
+        <slot id="modal-slot" />
     </div>
 </dialog>
 
@@ -112,5 +98,10 @@
     }
     .modal-content::-webkit-scrollbar-thumb {
         background: var(--header-background-color);
+    }
+
+    /* Hide the modal close button (HeaderButton renders a <button> inside the right slot) */
+    :global(.modal-header .slot.right button) {
+        display: none;
     }
 </style>

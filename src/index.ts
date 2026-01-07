@@ -22,6 +22,7 @@ import {
     accountCreationPromise,
     active,
     cancelablePromises,
+    customDialog,
     errorDetails,
     loginContext,
     loginPromise,
@@ -38,6 +39,12 @@ export interface WebRendererOptions {
     logging?: boolean
     minimal?: boolean
     translations?: Record<string, Record<string, string>>
+}
+
+export interface AppendDialogArgs {
+    title?: string
+    subtitle?: string
+    render: (el: HTMLElement) => void
 }
 
 export const defaultWebRendererOptions = {
@@ -135,10 +142,7 @@ export class WebRenderer extends AbstractUserInterface implements UserInterface 
         cancelablePromises.update((current) => [...current, promise])
 
     log(...args: any[]) {
-        if (this.logging) {
-            // eslint-disable-next-line no-console
-            console.log('WebRenderer, LOG:', ...args)
-        }
+        // Debug logging disabled
     }
 
     async login(context: LoginContext): Promise<UserInterfaceLoginResponse> {
@@ -320,6 +324,22 @@ export class WebRenderer extends AbstractUserInterface implements UserInterface 
             ...current,
             subtitle: message,
         }))
+    }
+
+    appendDialog(args: AppendDialogArgs) {
+        active.set(true)
+        router.push('custom')
+        customDialog.set({
+            render: args.render,
+            title: args.title,
+            subtitle: args.subtitle,
+        })
+
+        return () => {
+            customDialog.set(undefined)
+            router.back()
+            active.set(false)
+        }
     }
 
     // Map the UserInterface translate call to our i18n instance

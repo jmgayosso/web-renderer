@@ -18,6 +18,7 @@ export function resetState() {
 
     router.set({...defaultUserInterfaceRouter})
     props.set({...defaultUserInterfaceProps})
+    customDialog.set(undefined)
     prompt.reset()
 
     cancelablePromises.set([])
@@ -102,6 +103,14 @@ export const defaultUserInterfaceProps: UserInterfaceProps = {
 }
 
 export const props = writable<UserInterfaceProps>(defaultUserInterfaceProps)
+
+export interface CustomDialog {
+    render: (container: HTMLElement) => void
+    title?: string
+    subtitle?: string
+}
+
+export const customDialog = writable<CustomDialog | undefined>(undefined)
 
 /** The router for the sections of the UserInterface */
 export interface UserInterfaceRouter {

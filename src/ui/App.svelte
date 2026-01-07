@@ -10,11 +10,21 @@
     import Settings from './Settings.svelte'
     import Transact from './Transact.svelte'
     import CreateAccount from './CreateAccount.svelte'
+    import CustomHost from './CustomHost.svelte'
 
     import Countdown from './components/Countdown.svelte'
     import Modal from './components/Modal.svelte'
 
-    import {active, errorDetails, prompt, router, loginPromise, accountCreationPromise, allowSettings} from './state'
+    import {
+        active,
+        errorDetails,
+        prompt,
+        router,
+        loginPromise,
+        accountCreationPromise,
+        allowSettings,
+        customDialog,
+    } from './state'
     import {i18nType} from 'src/lib/translations'
 
     // Set the i18n context for all child components
@@ -65,6 +75,8 @@
             <Error on:cancel={cancel} on:complete={complete} />
         {:else if $prompt}
             <Prompt on:cancel={cancel} on:complete={complete} />
+        {:else if $customDialog}
+            <CustomHost on:cancel={cancel} on:complete={complete} />
         {:else if $router.path === 'login'}
             <Login on:cancel={cancel} on:complete={complete} />
         {:else if $router.path === 'transact'}
